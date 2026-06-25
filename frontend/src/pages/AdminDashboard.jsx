@@ -1,25 +1,36 @@
-import { Link } from "react-router-dom";
+import MainLayout from "../layouts/MainLayout";
+import DashboardCard from "../components/DashboardCard";
 
 export default function AdminDashboard() {
   return (
-    <div>
-      <h1>Admin Dashboard</h1>
+    <MainLayout>
 
-      <div
-        style={{
-          display: "flex",
-          gap: "20px",
-          marginTop: "20px",
-        }}
-      >
-        <Link to="/employees">
-          <button>Employee List</button>
-        </Link>
+      <h2>Admin Dashboard</h2>
 
-        <Link to="/employees/create">
-          <button>Add Employee</button>
-        </Link>
+      <div className="card-grid">
+
+        <DashboardCard
+          title="Total Employees"
+          value="250"
+        />
+
+        <DashboardCard
+          title="Managers"
+          value="15"
+        />
+
+        <DashboardCard
+          title="Departments"
+          value="12"
+        />
+
+        <DashboardCard
+          title="Active Users"
+          value="230"
+        />
+
       </div>
-    </div>
+
+    </MainLayout>
   );
 }

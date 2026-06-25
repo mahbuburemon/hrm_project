@@ -1,0 +1,177 @@
+.navbar{
+    height:70px;
+
+    background:#ffffff;
+
+    border-bottom:1px solid #e5e7eb;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 25px;
+
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+.logout-btn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    border:none;
+
+    background:#ef4444;
+    color:white;
+
+    padding:10px 16px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:14px;
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.logout-btn:hover{
+    background:#dc2626;
+}
+/* Left */
+
+.page-title{
+    font-size:22px;
+    font-weight:700;
+    color:#111827;
+}
+
+/* Right */
+
+.navbar-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+/* Search */
+
+.search-box{
+    width:300px;
+
+    display:flex;
+    align-items:center;
+
+    gap:10px;
+
+    background:#f8fafc;
+
+    border:1px solid #e5e7eb;
+
+    border-radius:12px;
+
+    padding:10px 15px;
+}
+
+.search-box input{
+    border:none;
+    background:none;
+    outline:none;
+
+    width:100%;
+}
+
+.search-icon{
+    color:#6b7280;
+}
+
+/* Notification */
+
+.notification{
+    width:42px;
+    height:42px;
+
+    position:relative;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#f8fafc;
+
+    border-radius:12px;
+
+    cursor:pointer;
+}
+
+.badge{
+    position:absolute;
+
+    top:-5px;
+    right:-5px;
+
+    width:18px;
+    height:18px;
+
+    background:#ef4444;
+    color:white;
+
+    border-radius:50%;
+
+    font-size:10px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Profile */
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:6px 10px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+}
+
+.profile:hover{
+    background:#f8fafc;
+}
+
+.avatar{
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+
+    background:#198754;
+
+    color:white;
+
+    font-weight:700;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.profile-info h5{
+    margin:0;
+    font-size:14px;
+    color:#111827;
+}
+
+.profile-info small{
+    color:#6b7280;
+}
+
+.dropdown-icon{
+    color:#6b7280;
+}

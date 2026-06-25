@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import "./Login.css";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -20,20 +21,16 @@ export default function Login() {
         "http://127.0.0.1:8000/api/accounts/login/",
         {
           username: username.trim(),
-          password: password,
+          password,
         }
       );
 
-      console.log("LOGIN SUCCESS:", response.data);
-
-      // Save token
       localStorage.setItem("access_token", response.data.access);
       localStorage.setItem("refresh_token", response.data.refresh);
       localStorage.setItem("role", response.data.role);
 
       const role = response.data.role;
 
-      // Role-based redirect
       if (role === "admin") {
         navigate("/admin");
       } else if (role === "manager") {
@@ -45,56 +42,56 @@ export default function Login() {
       }
 
     } catch (err) {
-      console.log("LOGIN ERROR:", err.response?.data);
-
-      // Show backend error message
-      if (err.response?.data) {
-        setError(
-          JSON.stringify(err.response.data)
-        );
-      } else {
-        setError("Server error. Please try again.");
-      }
-
+      setError("Invalid username or password");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div style={{ maxWidth: "300px", margin: "100px auto" }}>
-      <h2>Login</h2>
+    <div className="login-page">
+      <div className="login-card">
 
-      <input
-        type="text"
-        placeholder="Username"
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-        style={{ width: "100%", marginBottom: "10px" }}
-      />
+        <div className="login-header">
+          <h1>Government ERP Portal</h1>
+          <p>Secure Access Management System</p>
+        </div>
 
-      <input
-        type="password"
-        placeholder="Password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        style={{ width: "100%", marginBottom: "10px" }}
-      />
+        {error && (
+          <div className="error-box">
+            {error}
+          </div>
+        )}
 
-      <button
-        onClick={login}
-        disabled={loading}
-        style={{ width: "100%" }}
-      >
-        {loading ? "Logging in..." : "Login"}
-      </button>
+        <div className="form-group">
+          <label>Username</label>
+          <input
+            type="text"
+            placeholder="Enter username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
+        </div>
 
-      {/* Error display */}
-      {error && (
-        <p style={{ color: "red", marginTop: "10px" }}>
-          {error}
-        </p>
-      )}
+        <div className="form-group">
+          <label>Password</label>
+          <input
+            type="password"
+            placeholder="Enter password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
+
+        <button
+          className="login-btn"
+          onClick={login}
+          disabled={loading}
+        >
+          {loading ? "Signing In..." : "Login"}
+        </button>
+
+      </div>
     </div>
   );
 }
