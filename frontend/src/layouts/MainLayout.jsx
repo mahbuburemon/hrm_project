@@ -3,17 +3,27 @@ import Navbar from "../components/Navbar";
 import "../styles/layout.css";
 
 export default function MainLayout({ children }) {
-  return (
-    <div className="app-layout">
-      <Sidebar />
 
-      <div className="content-wrapper">
-        <Navbar />
+    return (
 
-        <main className="main-content">
-          {children}
-        </main>
-      </div>
-    </div>
-  );
+        <div className="layout">
+
+            <Sidebar />
+
+            <div className="content">
+
+                <Navbar />
+
+                <main>
+
+                    {children}
+
+                </main>
+
+            </div>
+
+        </div>
+
+    );
+
 }

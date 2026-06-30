@@ -1,81 +1,138 @@
-import { NavLink } from "react-router-dom";
 import {
   FaHome,
   FaUsers,
   FaBuilding,
+  FaClipboardList,
+  FaCalendarCheck,
   FaChartBar,
   FaCog
 } from "react-icons/fa";
 
+import { NavLink } from "react-router-dom";
 import "../styles/sidebar.css";
 
 export default function Sidebar() {
 
   const role = localStorage.getItem("role");
-  const username = localStorage.getItem("username") || "Admin";
 
   return (
+
     <aside className="sidebar">
 
-      <div className="sidebar-brand">
-        <div className="logo-circle">
+      {/* ==========================
+            LOGO
+      ========================== */}
+
+      <div className="sidebar-logo">
+
+        <div className="logo-icon">
           HR
         </div>
 
         <div>
+
           <h3>HRM System</h3>
-          <small>Government ERP</small>
+
+          <p>Government ERP</p>
+
         </div>
+
       </div>
 
-      <div className="sidebar-menu-title">
+      {/* ==========================
+            MENU TITLE
+      ========================== */}
+
+      <div className="menu-title">
         MAIN MENU
       </div>
 
-      <nav className="sidebar-nav">
+      {/* ==========================
+            MENU
+      ========================== */}
+
+      <nav>
 
         <NavLink to="/admin">
+
           <FaHome />
+
           <span>Dashboard</span>
+
         </NavLink>
 
         {role === "admin" && (
+
           <NavLink to="/employees">
+
             <FaUsers />
+
             <span>Employees</span>
+
           </NavLink>
+
         )}
 
         <NavLink to="/departments">
+
           <FaBuilding />
+
           <span>Departments</span>
+
+        </NavLink>
+
+        <NavLink to="/attendance">
+
+          <FaCalendarCheck />
+
+          <span>Attendance</span>
+
+        </NavLink>
+
+        <NavLink to="/leave">
+
+          <FaClipboardList />
+
+          <span>Leave</span>
+
         </NavLink>
 
         <NavLink to="/reports">
+
           <FaChartBar />
+
           <span>Reports</span>
+
         </NavLink>
 
         <NavLink to="/settings">
+
           <FaCog />
+
           <span>Settings</span>
+
         </NavLink>
 
       </nav>
 
-      <div className="sidebar-user">
+      {/* ==========================
+            FOOTER
+      ========================== */}
 
-        <div className="user-avatar">
-          {username.charAt(0).toUpperCase()}
-        </div>
+      <div className="sidebar-footer">
 
-        <div>
-          <h5>{username}</h5>
-          <span>{role}</span>
+        <div className="version">
+
+          Version
+
+          <strong>1.0.0</strong>
+
         </div>
 
       </div>
 
     </aside>
+
   );
+
 }

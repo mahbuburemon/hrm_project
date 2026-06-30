@@ -16,3 +16,220 @@ a{
 ul{
   list-style:none;
 }
+
+/* employeelist */
+.table-card{
+
+    background:#fff;
+
+    border-radius:16px;
+
+    padding:25px;
+
+    box-shadow:0 4px 20px rgba(0,0,0,.05);
+
+}
+
+.table-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+.table-header h3{
+
+    margin:0;
+
+    color:#1f2937;
+
+}
+
+.table-header p{
+
+    color:#6b7280;
+
+    margin-top:5px;
+
+}
+
+.add-btn{
+
+    background:#198754;
+
+    color:#fff;
+
+    border:none;
+
+    padding:10px 20px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+}
+
+.table-toolbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:20px;
+
+}
+
+.search-input{
+
+    width:320px;
+
+    padding:10px 15px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+}
+
+.excel-btn{
+
+    background:#0d6efd;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 20px;
+
+    border-radius:10px;
+
+}
+
+.employee-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.employee-table thead{
+
+    background:#198754;
+
+    color:white;
+
+}
+
+.employee-table th{
+
+    padding:15px;
+
+    text-align:left;
+
+}
+
+.employee-table td{
+
+    padding:15px;
+
+    border-bottom:1px solid #eee;
+
+}
+
+.employee-table tbody tr:hover{
+
+    background:#f8fffb;
+
+}
+
+.employee-info{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.avatar{
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:50%;
+
+    background:#198754;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-weight:bold;
+
+}
+
+.status{
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+}
+
+.active{
+
+    background:#d1fae5;
+
+    color:#065f46;
+
+}
+
+.view-btn{
+
+    background:#0dcaf0;
+
+}
+
+.edit-btn{
+
+    background:#ffc107;
+
+}
+
+.delete-btn{
+
+    background:#dc3545;
+
+}
+
+.view-btn,
+.edit-btn,
+.delete-btn{
+
+    color:white;
+
+    border:none;
+
+    padding:7px 12px;
+
+    margin-right:5px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+}

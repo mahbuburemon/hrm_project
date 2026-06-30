@@ -1,79 +1,196 @@
-import "../styles/navbar.css";
+import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+
 import {
-  FaBell,
   FaSearch,
-  FaSignOutAlt
+  FaBell,
+  FaChevronDown,
+  FaSignOutAlt,
+  FaUserCircle,
+  FaCog
 } from "react-icons/fa";
 
-import { useNavigate } from "react-router-dom";
+import "../styles/navbar.css";
 
 export default function Navbar() {
 
   const navigate = useNavigate();
+  const location = useLocation();
 
   const username =
-    localStorage.getItem("username") || "Admin";
+    localStorage.getItem("username") || "Administrator";
 
   const role =
-    localStorage.getItem("role") || "Administrator";
+    localStorage.getItem("role") || "Admin";
 
-  const handleLogout = () => {
+  const [open, setOpen] = useState(false);
 
-    localStorage.removeItem("access_token");
-    localStorage.removeItem("refresh_token");
-    localStorage.removeItem("role");
-    localStorage.removeItem("username");
+  const pageTitle = () => {
+
+    switch (location.pathname) {
+
+      case "/admin":
+        return "Dashboard";
+
+      case "/employees":
+        return "Employee Management";
+
+      case "/departments":
+        return "Department";
+
+      case "/attendance":
+        return "Attendance";
+
+      case "/leave":
+        return "Leave Management";
+
+      case "/reports":
+        return "Reports";
+
+      case "/settings":
+        return "Settings";
+
+      default:
+        return "Dashboard";
+    }
+
+  };
+
+  const logout = () => {
+
+    localStorage.clear();
 
     navigate("/");
+
   };
 
   return (
+
     <header className="navbar">
 
-      <div className="navbar-left">
-        <h2 className="page-title">
-          Dashboard
-        </h2>
+      {/* LEFT */}
+
+      <div>
+
+        <h2>{pageTitle()}</h2>
+
+        <p>
+          Welcome back, {username}
+        </p>
+
       </div>
+
+      {/* RIGHT */}
 
       <div className="navbar-right">
 
+        {/* Search */}
+
         <div className="search-box">
+
           <FaSearch />
+
           <input
             type="text"
             placeholder="Search..."
           />
+
         </div>
+
+        {/* Date */}
+
+        <div className="today">
+
+          {new Date().toLocaleDateString("en-GB",{
+
+            day:"2-digit",
+            month:"short",
+            year:"numeric"
+
+          })}
+
+        </div>
+
+        {/* Notification */}
 
         <div className="notification">
+
           <FaBell />
-          <span className="badge">3</span>
+
+          <span>3</span>
+
         </div>
 
-        <div className="profile">
+        {/* Profile */}
+
+        <div
+          className="profile"
+          onClick={() => setOpen(!open)}
+        >
 
           <div className="avatar">
-            {username.charAt(0).toUpperCase()}
+
+            {username.charAt(0)}
+
           </div>
 
-          <div className="profile-info">
+          <div>
+
             <h5>{username}</h5>
+
             <small>{role}</small>
+
           </div>
+
+          <FaChevronDown />
+
+          {
+
+            open && (
+
+              <div className="profile-menu">
+
+                <button>
+
+                  <FaUserCircle />
+
+                  My Profile
+
+                </button>
+
+                <button>
+
+                  <FaCog />
+
+                  Settings
+
+                </button>
+
+                <hr/>
+
+                <button
+                  className="logout"
+                  onClick={logout}
+                >
+
+                  <FaSignOutAlt />
+
+                  Logout
+
+                </button>
+
+              </div>
+
+            )
+
+          }
 
         </div>
-
-        <button
-          className="logout-btn"
-          onClick={handleLogout}
-        >
-          <FaSignOutAlt />
-          Logout
-        </button>
 
       </div>
 
     </header>
+
   );
+
 }

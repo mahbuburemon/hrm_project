@@ -1,36 +1,102 @@
 import MainLayout from "../layouts/MainLayout";
 import DashboardCard from "../components/DashboardCard";
 
+import {
+    FaUsers,
+    FaBuilding,
+    FaCalendarCheck,
+    FaClipboardList
+} from "react-icons/fa";
+
 export default function AdminDashboard() {
   return (
     <MainLayout>
 
-      <h2>Admin Dashboard</h2>
+            <div className="dashboard">
 
-      <div className="card-grid">
+                <div className="welcome">
 
-        <DashboardCard
-          title="Total Employees"
-          value="250"
-        />
+                    <h2>
+                        Welcome Back 👋
+                    </h2>
 
-        <DashboardCard
-          title="Managers"
-          value="15"
-        />
+                    <p>
+                        Here's what's happening today.
+                    </p>
 
-        <DashboardCard
-          title="Departments"
-          value="12"
-        />
+                </div>
 
-        <DashboardCard
-          title="Active Users"
-          value="230"
-        />
+                <div className="card-grid">
 
-      </div>
+                    <div className="dashboard-card">
 
-    </MainLayout>
+                        <div className="icon green">
+                            <FaUsers/>
+                        </div>
+
+                        <div>
+
+                            <h3>250</h3>
+
+                            <span>Total Employees</span>
+
+                        </div>
+
+                    </div>
+
+                    <div className="dashboard-card">
+
+                        <div className="icon blue">
+                            <FaBuilding/>
+                        </div>
+
+                        <div>
+
+                            <h3>12</h3>
+
+                            <span>Departments</span>
+
+                        </div>
+
+                    </div>
+
+                    <div className="dashboard-card">
+
+                        <div className="icon orange">
+                            <FaCalendarCheck/>
+                        </div>
+
+                        <div>
+
+                            <h3>228</h3>
+
+                            <span>Today's Attendance</span>
+
+                        </div>
+
+                    </div>
+
+                    <div className="dashboard-card">
+
+                        <div className="icon red">
+                            <FaClipboardList/>
+                        </div>
+
+                        <div>
+
+                            <h3>8</h3>
+
+                            <span>Pending Leave</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </MainLayout>
+
   );
 }

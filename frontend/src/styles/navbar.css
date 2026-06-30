@@ -1,177 +1,299 @@
+/* =======================
+Navbar
+======================= */
+
 .navbar{
-    height:70px;
 
-    background:#ffffff;
+height:75px;
 
-    border-bottom:1px solid #e5e7eb;
+background:white;
 
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+padding:0 30px;
 
-    padding:0 25px;
+display:flex;
 
-    position:sticky;
-    top:0;
-    z-index:100;
-}
-.logout-btn{
-    display:flex;
-    align-items:center;
-    gap:8px;
+justify-content:space-between;
 
-    border:none;
+align-items:center;
 
-    background:#ef4444;
-    color:white;
+border-bottom:1px solid #E5E7EB;
 
-    padding:10px 16px;
+position:sticky;
 
-    border-radius:10px;
+top:0;
 
-    cursor:pointer;
+z-index:999;
 
-    font-size:14px;
-    font-weight:600;
-
-    transition:0.3s;
 }
 
-.logout-btn:hover{
-    background:#dc2626;
-}
-/* Left */
+.navbar h2{
 
-.page-title{
-    font-size:22px;
-    font-weight:700;
-    color:#111827;
+margin:0;
+
+font-size:24px;
+
+color:#111827;
+
+}
+
+.navbar p{
+
+margin-top:4px;
+
+font-size:13px;
+
+color:#6B7280;
+
 }
 
 /* Right */
 
 .navbar-right{
-    display:flex;
-    align-items:center;
-    gap:20px;
+
+display:flex;
+
+align-items:center;
+
+gap:18px;
+
 }
 
 /* Search */
 
 .search-box{
-    width:300px;
 
-    display:flex;
-    align-items:center;
+width:300px;
 
-    gap:10px;
+background:#F8FAFC;
 
-    background:#f8fafc;
+border:1px solid #E5E7EB;
 
-    border:1px solid #e5e7eb;
+padding:10px 15px;
 
-    border-radius:12px;
+display:flex;
 
-    padding:10px 15px;
+align-items:center;
+
+gap:10px;
+
+border-radius:12px;
+
 }
 
 .search-box input{
-    border:none;
-    background:none;
-    outline:none;
 
-    width:100%;
+border:none;
+
+background:none;
+
+width:100%;
+
+outline:none;
+
 }
 
-.search-icon{
-    color:#6b7280;
+/* Date */
+
+.today{
+
+font-size:14px;
+
+color:#64748B;
+
 }
 
 /* Notification */
 
 .notification{
-    width:42px;
-    height:42px;
 
-    position:relative;
+width:42px;
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
+height:42px;
 
-    background:#f8fafc;
+border-radius:12px;
 
-    border-radius:12px;
+background:#F8FAFC;
 
-    cursor:pointer;
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+position:relative;
+
+cursor:pointer;
+
 }
 
-.badge{
-    position:absolute;
+.notification span{
 
-    top:-5px;
-    right:-5px;
+position:absolute;
 
-    width:18px;
-    height:18px;
+top:-4px;
 
-    background:#ef4444;
-    color:white;
+right:-4px;
 
-    border-radius:50%;
+background:#DC3545;
 
-    font-size:10px;
+color:white;
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
+width:18px;
+
+height:18px;
+
+border-radius:50%;
+
+font-size:10px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
 }
 
 /* Profile */
 
 .profile{
-    display:flex;
-    align-items:center;
-    gap:12px;
 
-    padding:6px 10px;
+display:flex;
 
-    border-radius:12px;
+align-items:center;
 
-    cursor:pointer;
+gap:12px;
+
+cursor:pointer;
+
+position:relative;
+
+padding:6px 12px;
+
+border-radius:12px;
+
 }
 
 .profile:hover{
-    background:#f8fafc;
+
+background:#F8FAFC;
+
 }
 
 .avatar{
-    width:42px;
-    height:42px;
 
-    border-radius:50%;
+width:45px;
 
-    background:#198754;
+height:45px;
 
-    color:white;
+border-radius:50%;
 
-    font-weight:700;
+background:#198754;
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
+color:white;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-weight:bold;
+
+font-size:18px;
+
 }
 
-.profile-info h5{
-    margin:0;
-    font-size:14px;
-    color:#111827;
+.profile h5{
+
+margin:0;
+
+font-size:14px;
+
 }
 
-.profile-info small{
-    color:#6b7280;
+.profile small{
+
+color:#6B7280;
+
 }
 
-.dropdown-icon{
-    color:#6b7280;
+/* Dropdown */
+
+.profile-menu{
+
+position:absolute;
+
+right:0;
+
+top:70px;
+
+width:220px;
+
+background:white;
+
+border-radius:12px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.12);
+
+padding:10px;
+
+animation:fade .2s;
+
+}
+
+.profile-menu button{
+
+width:100%;
+
+padding:12px;
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+background:none;
+
+border:none;
+
+cursor:pointer;
+
+border-radius:10px;
+
+font-size:14px;
+
+}
+
+.profile-menu button:hover{
+
+background:#F5F7FB;
+
+}
+
+.logout{
+
+color:#DC3545;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(-10px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
 }

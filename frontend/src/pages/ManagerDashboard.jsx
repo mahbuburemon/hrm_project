@@ -1,6 +1,6 @@
 
 import MainLayout from "../layouts/MainLayout";
-import DashboardCard from "../components/DashboardCard";
+// import DashboardCard from "../components/DashboardCard";
 
 export default function EmployeeDashboard(){
 
