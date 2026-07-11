@@ -1,13 +1,21 @@
-import "../styles/dashboard.css";
+import React from "react";
 
 export default function DashboardCard({
+  icon,
   title,
-  value
+  value,
+  color = "green",
 }) {
   return (
     <div className="dashboard-card">
-      <h4>{title}</h4>
-      <h2>{value}</h2>
+      <div className={`icon ${color}`}>
+        {icon}
+      </div>
+
+      <div className="card-content">
+        <h3>{value}</h3>
+        <span>{title}</span>
+      </div>
     </div>
   );
 }
