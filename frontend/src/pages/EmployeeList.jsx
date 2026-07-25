@@ -3,11 +3,11 @@ import axios from "axios";
 import DataTable from "react-data-table-component";
 import MainLayout from "../layouts/MainLayout";
 import "../styles/global.css";
-
+import { useNavigate } from "react-router-dom";
 function EmployeeList() {
   const [employees, setEmployees] = useState([]);
   const [filterText, setFilterText] = useState("");
-
+  const navigate = useNavigate();
   useEffect(() => {
     fetchEmployees();
   }, []);
@@ -146,9 +146,12 @@ function EmployeeList() {
 
           </div>
 
-          <button className="add-btn">
-            + Add Employee
-          </button>
+          <button
+  className="add-btn"
+  onClick={() => navigate("/employees/create")}
+>
+  + Add Employee
+</button>
 
         </div>
 
